@@ -1,6 +1,6 @@
 # WHITEPAPER 04: MIKROSTRUKTUR PASAR & VALUASI MULTIPLES PEER
 ## Analisis Keterbatasan Free Float (3,01%), Likuiditas Pasar, dan Ring-Fencing Neraca Induk BREN
-**Penulis:** Tim Peneliti Keuangan Kelompok 1 — Program Magister Manajemen Teknologi (MMT) Institut Teknologi Sepuluh Nopember (ITS), Surabaya  
+**Penulis:** Tim Peneliti Finansial Kuantitatif — Program Magister Manajemen Teknologi (MMT) Institut Teknologi Sepuluh Nopember (ITS), Surabaya  
 **Entitas Objek:** PT Barito Renewables Energy Tbk (BREN) — Proyek PLTP WKP Hamiding 60 MW & Masterplan 130 MW  
 **Konteks Riset:** Studi Kasus Penganggaran Modal PT Barito Renewables Energy Tbk (BREN) — Mata Kuliah Manajemen Keuangan
 

@@ -1,0 +1,69 @@
+# ==============================================================================
+# TEMPLATE KONFIGURASI KUANTITATIF KEUANGAN PROYEK / EMITEN BARU
+# ==============================================================================
+# Salin berkas ini (misal: configs/nama_perusahaan.yaml) dan sesuaikan angka-angkanya.
+# Seluruh model (DCF, WACC, Monte Carlo, Opsi Riil, Float, Dividen) akan
+# menghitung analisis keuangan secara otomatis.
+# ==============================================================================
+
+company_name: "PT Nama Emiten Anda Tbk"
+project_title: "Evaluasi Investasi Belanja Modal Proyek XYZ"
+ticker: "EMIT.JK"
+
+# 1. Parameter DCF & Project Finance (Engine 01)
+project:
+  capacity_mw: 50.0                    # Kapasitas proyek (MW atau volume output ekuivalen)
+  capacity_factor: 0.9000              # Faktor kapasitas operasional (misal 90%)
+  annual_degradation: 0.005            # Penurunan kinerja aset tahunan (0.5%/thn)
+  operational_years: 30                # Durasi kontrak konsesi/operasi (tahun)
+  construction_years: 3                # Masa konstruksi (tahun)
+  capex_total_usd_m: 500.0             # Total belanja modal (Juta USD)
+  capex_maintenance_annual_usd_m: 1.50 # Capex pemeliharaan tahunan (Juta USD)
+  tariff_usd_per_mwh: 90.0             # Harga jual / tarif (USD/MWh atau ASP per unit)
+  carbon_price_usd_per_ton: 8.0        # Harga kredit karbon (USD/ton CO2e)
+  annual_carbon_credits_tons: 500000.0 # Reduksi emisi tahunan yang tersertifikasi
+  debt_ratio: 0.70                     # Proporsi utang (70% Utang : 30% Ekuitas)
+  cost_of_debt: 0.0500                 # Suku bunga pinjaman bank sindikasi (5.0%)
+  risk_free_rate: 0.0425               # Suku bunga bebas risiko (Sovereign 10-Yr Yield)
+  market_risk_premium: 0.0580          # Equity Risk Premium (ERP)
+  unlevered_beta: 0.500                # Beta industri tanpa utang (Damodaran)
+  debt_tenor_years: 15                 # Tenor masa cicilan utang (tahun)
+  statutory_tax_rate: 0.22             # Tarif Pajak Penghasilan Badan (22%)
+  tax_holiday_years: 10                # Durasi pembebasan pajak Tax Holiday (tahun)
+  tax_holiday_transition_years: 2      # Masa transisi diskon PPh 50% (tahun)
+
+# 2. Pengaturan Simulasi Risiko Stokastik Monte Carlo (Engine 02)
+monte_carlo:
+  n_simulations: 2048                  # Jumlah iterasi sampling Quasi-Monte Carlo Sobol
+  random_seed: 42                      # Random seed untuk reproduktifitas
+  copula_df: 4                         # Derajat kebebasan Student-t Copula (ekor tebal)
+  fx_mean_idr: 16200.0                 # Asumsi rerata nilai tukar USD/IDR
+
+# 3. Pengaturan Opsi Riil Ekspansi & Downside Protection (Engine 03)
+real_options:
+  asset_value_s0: 300.0                # Nilai sekarang arus kas ekspansi tahap lanjutan (USD M)
+  strike_price_k: 250.0                # Biaya belanja modal ekspansi tahap lanjutan (USD M)
+  decision_horizon_years: 5.0          # Jangka waktu hak opsi fleksibilitas manajerial (tahun)
+  volatility: 0.250                    # Volatilitas arus kas operasional aset
+  exploration_capex_spent: 50.0        # Capex eksplorasi/delineasi awal berisiko (USD M)
+  subsequent_capex_protected: 450.0    # Capex tahap konstruksi yang terlindungi jika proyek ditunda/batal
+  geological_failure_prob: 0.15        # Probabilitas risiko kegagalan teknis/komersial
+
+# 4. Mikrostruktur Pasar Saham & Free Float (Engine 04)
+market:
+  ticker: "EMIT.JK"
+  total_shares_outstanding: 50000000000 # Jumlah total saham beredar (lembar)
+  current_share_price_idr: 1000.0       # Harga pasar saham saat ini (Rp)
+  usd_idr_exchange_rate: 16200.0        # Kurs konversi rupiah
+  shareholders:
+    "Pemegang Saham Pengendali": 0.7500 # 75% terkunci
+    "Investor Strategis": 0.1000        # 10% terkunci
+    # Sisa 15% otomatis dihitung sebagai Publik (Free Float)
+
+# 5. Kebijakan Dividen & Kovenan Perbankan (Engine 05)
+dividend:
+  cost_of_equity: 0.1100               # Biaya modal ekuitas investor induk (Ke)
+  dividend_growth_rate: 0.0500         # Tingkat pertumbuhan dividen jangka panjang (g)
+  target_payout_ratio: 0.40            # Target Dividend Payout Ratio (DPR 40%)
+  min_project_dscr_covenant: 1.30      # Batas aman minimal Debt Service Coverage Ratio (DSCR >= 1.30x)
+  dsra_precondition_months: 6          # Cadangan kas Debt Service Reserve Account (bulan)

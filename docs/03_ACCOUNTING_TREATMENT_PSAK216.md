@@ -1,6 +1,6 @@
 # WHITEPAPER 03: TATA KELOLA AKUNTANSI & KEPATUHAN REGULASI KEUANGAN
 ## Perlakuan Aset Dalam Penyelesaian (PSAK 216), Kapitalisasi Bunga Konstruksi (PSAK 223), dan Kovenan Dividen
-**Penulis:** Tim Peneliti Keuangan Kelompok 1 — Program Magister Manajemen Teknologi (MMT) Institut Teknologi Sepuluh Nopember (ITS), Surabaya  
+**Penulis:** Tim Peneliti Finansial Kuantitatif — Program Magister Manajemen Teknologi (MMT) Institut Teknologi Sepuluh Nopember (ITS), Surabaya  
 **Entitas Objek:** PT Barito Renewables Energy Tbk (BREN) — Proyek PLTP WKP Hamiding 60 MW & Masterplan 130 MW  
 **Konteks Riset:** Studi Kasus Penganggaran Modal PT Barito Renewables Energy Tbk (BREN) — Mata Kuliah Manajemen Keuangan
 
@@ -60,9 +60,9 @@ Perjanjian kredit pembiayaan proyek (*Credit Agreement*) dengan konsorsium perba
 
 ---
 
-### 5. Kebijakan Dividen Residual Optimal Kelompok 1 (Pasca-COD)
+### 5. Kebijakan Dividen Residual Optimal Pasca-COD
 
-Untuk mengharmonisasikan ekspektasi imbal hasil pemegang saham publik BREN dengan kovenan perbankan, Kelompok 1 menetapkan **Kebijakan Dividen Residual (*Residual Dividend Policy*)**:
+Untuk mengharmonisasikan ekspektasi imbal hasil pemegang saham publik BREN dengan kovenan perbankan, model menetapkan **Kebijakan Dividen Residual (*Residual Dividend Policy*)**:
 
 $$\text{Dividen Maksimum}(t) = \max \left( 0, \text{FCFE}(t) - \Delta \text{DSRA}(t) - \text{Capex Pemeliharaan}(t) \right)$$
 

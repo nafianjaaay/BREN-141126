@@ -126,7 +126,10 @@ class DividendPolicyModel:
             "lockup_verdict": "DIVIDEND LOCK-UP ACTIVE (Pre-COD Distributions Prohibited)"
         }
 
-    def calculate_residual_dividend_schedule(self) -> Dict[str, float]:
+    def calculate_residual_dividend_schedule(
+        self,
+        dcf_schedule: Optional[pd.DataFrame] = None
+    ) -> Dict[str, float]:
         """
         Calculates post-COD residual dividend distributions from Free Cash Flow to Equity (FCFE).
         FCFE = max(0, EBITDA - Debt Service - Maintenance Capex)
@@ -134,13 +137,21 @@ class DividendPolicyModel:
         """
         p = self.params
         
-        fcfe_annual = max(0.0, p.ebitda_operational_avg_usd_m - p.debt_service_avg_usd_m - p.capex_maintenance_avg_usd_m)
+        if dcf_schedule is not None and "FCFE" in dcf_schedule.columns:
+            fcfe_annual = float(dcf_schedule["FCFE"].mean())
+            ebitda_annual = float(dcf_schedule["EBITDA_Total"].mean()) if "EBITDA_Total" in dcf_schedule.columns else p.ebitda_operational_avg_usd_m
+            debt_service_annual = float(dcf_schedule["Debt_Service"].mean()) if "Debt_Service" in dcf_schedule.columns else p.debt_service_avg_usd_m
+        else:
+            fcfe_annual = max(0.0, p.ebitda_operational_avg_usd_m - p.debt_service_avg_usd_m - p.capex_maintenance_avg_usd_m)
+            ebitda_annual = p.ebitda_operational_avg_usd_m
+            debt_service_annual = p.debt_service_avg_usd_m
+            
         dividend_distributed = fcfe_annual * p.target_payout_ratio
         retained_for_liquidity = fcfe_annual * (1.0 - p.target_payout_ratio)
         
         return {
-            "ebitda_annual": p.ebitda_operational_avg_usd_m,
-            "debt_service_annual": p.debt_service_avg_usd_m,
+            "ebitda_annual": round(ebitda_annual, 2),
+            "debt_service_annual": round(debt_service_annual, 2),
             "capex_maintenance_annual": p.capex_maintenance_avg_usd_m,
             "fcfe_residual_annual": round(fcfe_annual, 2),
             "payout_ratio": p.target_payout_ratio,

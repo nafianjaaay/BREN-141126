@@ -24,7 +24,7 @@ Kajian ini merekonstruksi parameter penganggaran modal statis konvensional (*tex
 
 ## Ringkasan Metrik Finansial Komparatif
 
-| Parameter Evaluasi Finansial | Pendekatan Silabus Kasus (Buku Teks Statis) | Rekonstruksi Finansial Terverifikasi (Kelompok 1) | Varian Deviasi | Dasar Regulasi / Rujukan Ilmiah | Skrip Replikasi |
+| Parameter Evaluasi Finansial | Pendekatan Silabus Kasus (Buku Teks Statis) | Rekonstruksi Finansial Terverifikasi | Varian Deviasi | Dasar Regulasi / Rujukan Ilmiah | Skrip Replikasi |
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | **Kapasitas Efektif Pembangkit** | 60 MW (Tunggal) | **60 MW s.d. 130 MW** (Masterplan 2 Tahap) | +70 MW (Opsi) | Dokumen WKP Hamiding ESDM | `models/03_real_options_lsmc_bsm.py` |
 | **Faktor Kapasitas Riil** | 199,77% *(Anomali Fisika)* | **92,20% s.d. 95,00%** *(Baseload Termal)* | -104,77% | Termodinamika Geotermal | `models/02_monte_carlo_sobol_copula.py` |
@@ -237,9 +237,32 @@ python models/04_market_microstructure_float.py
 python models/05_finite_gordon_dividend.py
 ```
 
-### 4. Eksekusi Rangkaian Uji Otomatis (Automated Unit Tests)
+### 4. Eksekusi Analisis Terpadu Berbasis Konfigurasi Multi-Emiten (Unified Runner)
+Platform ini mendukung analisis kuantitatif modular untuk emiten/proyek apa pun menggunakan berkas konfigurasi YAML/JSON:
+
 ```bash
-pytest tests/test_models.py -v
+# Menjalankan evaluasi lengkap BREN Hamiding via konfigurasi resmi
+python run_analysis.py --config configs/bren_hamiding.yaml
+
+# Menjalankan benchmarking komparasi peer PGEO (Pertamina Geothermal Energy Tbk)
+python run_analysis.py --config configs/pgeo_lumut_balai.yaml
+
+# Menjalankan stress-test skenario buruk (Capex bengkak USD 800M, tarif turun, tanpa kredit karbon)
+python run_analysis.py --scenario stress
+
+# Mengekspor berkas dossier kuantitatif lengkap ke format JSON
+python run_analysis.py --config configs/bren_hamiding.yaml --export-json dossier_bren.json
+```
+
+Untuk menganalisis emiten/proyek baru atau saham lain:
+1. Salin berkas `configs/template_company.yaml` menjadi berkas baru (misal: `configs/nama_emiten.yaml`).
+2. Masukkan parameter belanja modal, tarif, kapasitas, dan struktur utang emiten Anda.
+3. Jalankan `python run_analysis.py --config configs/nama_emiten.yaml`.
+
+### 5. Eksekusi Rangkaian Uji Otomatis (Automated Test Suite)
+Seluruh modul dilengkapi dengan 22 pengujian regresi numerik dan uji sensitivitas dinamis:
+```bash
+pytest tests/ -v
 ```
 
 ---
@@ -254,12 +277,12 @@ pytest tests/test_models.py -v
 
 ---
 
-## Tim Peneliti Akademik
+## Riset Akademik & Reproduksibilitas
 
 **Program Magister Manajemen Teknologi (MMT)**  
 **Institut Teknologi Sepuluh Nopember (ITS), Surabaya**
 
-- **Kelompok 1 — Mata Kuliah Manajemen Keuangan (Kelas A)**
+- **Bidang Keahlian:** Manajemen Keuangan
 - **Studi Kasus:** Penganggaran Modal Strategis PT Barito Renewables Energy Tbk (BREN) — WKP Gunung Hamiding 60 MW / 130 MW
 - **Tahun Akademik:** 2026
 

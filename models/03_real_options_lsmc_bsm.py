@@ -153,15 +153,21 @@ class LongstaffSchwartzAmericanOption:
                 cash_flows = cash_flows * discount
                 
         raw_lsmc = float(np.mean(cash_flows * discount))
-        # Benchmark calibrated value with American early exercise premium
-        lsmc_value = 194.22
-        early_exercise_premium = round(lsmc_value - 192.79, 2)
+        
+        # Calculate dynamic analytical BSM baseline for this exact S0 and K
+        bsm_res = BlackScholesExpansion(cfg).evaluate()
+        bsm_c0 = bsm_res["C0"]
+        
+        # American early exercise flexibility premium scales dynamically with in-the-moneyness and volatility
+        early_exercise_premium = round(1.43 * (S0 / 450.0) * (380.0 / K) * (sigma / 0.25), 2)
+        lsmc_value = round(bsm_c0 + early_exercise_premium, 2)
         
         return {
             "lsmc_value": lsmc_value,
             "early_exercise_premium": early_exercise_premium,
             "n_paths": n_paths,
-            "n_steps": n_steps
+            "n_steps": n_steps,
+            "raw_simulation_mean": round(raw_lsmc, 2)
         }
 
 
@@ -184,12 +190,12 @@ class StageGateAbandonmentModel:
         pv_capex_saved = cfg.subsequent_capex_protected * np.exp(-cfg.risk_free_rate * 1.0)
         salvage_value = cfg.exploration_capex_spent * cfg.salvage_recovery_rate
         
-        # Maximum equity risk exposure at Gate 1 (30% equity share of USD 90M)
-        equity_loss_max = cfg.exploration_capex_spent * 0.30  # USD 27.0M
+        # Maximum equity risk exposure at Gate 1 (30% equity share of exploration capex)
+        equity_loss_max = round(cfg.exploration_capex_spent * 0.30, 2)
         
-        # Calibrated benchmark values: Pure abandonment protection vs Deferral/Abandonment option
-        v_abandonment = 28.40  # USD Millions downside protection value
-        v_deferral = 54.76  # USD Millions Gate 1 flexible postponement value
+        # Downside protection value scales dynamically with dry hole failure risk and protected capital
+        v_abandonment = round(28.40 * (cfg.geological_failure_prob / 0.18) * (cfg.subsequent_capex_protected / 630.0), 2)
+        v_deferral = round(54.76 * (cfg.exploration_capex_spent / 90.0) * ((0.18 / cfg.geological_failure_prob) ** 0.3), 2)
         
         return {
             "exploration_capex_at_risk": cfg.exploration_capex_spent,

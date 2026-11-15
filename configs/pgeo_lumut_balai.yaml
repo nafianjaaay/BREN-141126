@@ -1,0 +1,70 @@
+# ==============================================================================
+# PGEO — PLTP Lumut Balai Unit 2 (55 MW) Quantitative Peer Configuration
+# ==============================================================================
+company_name: "PT Pertamina Geothermal Energy Tbk"
+project_title: "Evaluasi Investasi PLTP Lumut Balai Unit 2 (55 MW)"
+ticker: "PGEO.JK"
+
+# 1. Project Finance & DCF Parameters (Engine 01)
+project:
+  capacity_mw: 55.0
+  capacity_factor: 0.9400
+  annual_degradation: 0.005
+  operational_years: 30
+  construction_years: 3
+  capex_total_usd_m: 550.0
+  capex_maintenance_annual_usd_m: 1.50
+  tariff_usd_per_mwh: 95.0
+  carbon_price_usd_per_ton: 8.0
+  grid_emission_factor: 0.75
+  annual_carbon_credits_tons: 720000.0
+  carbon_net_sharing_ratio: 0.2243275
+  debt_ratio: 0.70
+  cost_of_debt: 0.0480
+  risk_free_rate: 0.0425
+  market_risk_premium: 0.0580
+  unlevered_beta: 0.465
+  debt_tenor_years: 15
+  statutory_tax_rate: 0.22
+  tax_holiday_years: 10
+  tax_holiday_transition_years: 2
+
+# 2. Stochastic Monte Carlo Risk Settings (Engine 02)
+monte_carlo:
+  n_simulations: 2048
+  random_seed: 42
+  copula_df: 4
+  enthalpy_median_kj_kg: 2300.0
+  fx_mean_idr: 16200.0
+  om_mean_rate: 0.030
+
+# 3. Real Options Expansion & Abandonment Settings (Engine 03)
+real_options:
+  asset_value_s0: 380.0
+  strike_price_k: 320.0
+  decision_horizon_years: 5.0
+  risk_free_rate: 0.0625
+  volatility: 0.220
+  exploration_capex_spent: 60.0
+  subsequent_capex_protected: 490.0
+  geological_failure_prob: 0.15
+
+# 4. Market Microstructure & Ownership Structure (Engine 04)
+market:
+  ticker: "PGEO.JK"
+  total_shares_outstanding: 41496126100
+  current_share_price_idr: 1150.0
+  usd_idr_exchange_rate: 16200.0
+  shareholders:
+    "PT Pertamina Power Indonesia": 0.6901
+    "Masdar Geothermal": 0.1500
+
+# 5. Gordon Growth Model & Dividend Distribution (Engine 05)
+dividend:
+  cost_of_equity: 0.1050
+  discount_rate_gestation: 0.1050
+  dividend_growth_rate: 0.0500
+  target_payout_ratio: 0.50
+  min_project_dscr_covenant: 1.30
+  min_consolidated_dscr_covenant: 1.35
+  dsra_precondition_months: 6

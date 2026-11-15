@@ -1,6 +1,6 @@
 # WHITEPAPER 01: EKONOMETRIKA STOKASTIK MULTIVARIATE
 ## Scrambled Sobol Quasi-Monte Carlo (QMC) & Student-t Copula Non-Linear
-**Penulis:** Tim Peneliti Keuangan Kelompok 1 — Program Magister Manajemen Teknologi (MMT) Institut Teknologi Sepuluh Nopember (ITS), Surabaya  
+**Penulis:** Tim Peneliti Finansial Kuantitatif — Program Magister Manajemen Teknologi (MMT) Institut Teknologi Sepuluh Nopember (ITS), Surabaya  
 **Entitas Objek:** PT Barito Renewables Energy Tbk (BREN) — Proyek PLTP WKP Hamiding 60 MW & Masterplan 130 MW  
 **Konteks Riset:** Studi Kasus Penganggaran Modal PT Barito Renewables Energy Tbk (BREN) — Mata Kuliah Manajemen Keuangan
 
@@ -15,7 +15,7 @@ Pendekatan statis ini memiliki keterbatasan metodologis yang signifikan ketika d
 2. **Ketergantungan Ekor Gemuk (*Heavy-Tail Correlation*):** Kejadian ekstrem (misalnya depresiasi tajam nilai tukar rupiah bertepatan dengan kenaikan biaya pemboran) memiliki probabilitas kemunculan yang jauh lebih tinggi daripada asumsi distribusi Normal Gauss standar.
 3. **Ketidakefisienan Sampling Pseudo-Random:** Generator bilangan acak semu (PRNG) standar menghasilkan *clustering* (pengelompokan data) dan *gaps* (kekosongan ruang) pada dimensi tinggi, memperlambat tingkat konvergensi galat hingga $O(N^{-1/2})$.
 
-Untuk mengatasi limitasi tersebut, Kelompok 1 mengimplementasikan arsitektur sampling **Scrambled Sobol Low-Discrepancy Sequence** yang dipadukan dengan **Student-t Copula ($v=4$)** sebanyak 16.384 iterasi, mencapai tingkat konvergensi mendekati $O(N^{-1})$.
+Untuk mengatasi limitasi tersebut, penelitian ini mengimplementasikan arsitektur sampling **Scrambled Sobol Low-Discrepancy Sequence** yang dipadukan dengan **Student-t Copula ($v=4$)** sebanyak 16.384 iterasi, mencapai tingkat konvergensi mendekati $O(N^{-1})$.
 
 ---
 
@@ -62,7 +62,7 @@ Berdasarkan eksekusi 16.384 jalur simulasi pada berkas `models/02_monte_carlo_so
 
 ```
 ================================================================================
-TEMUAN EKONOMETRIKA STOKASTIK KELOMPOK 1:
+TEMUAN EKONOMETRIKA STOKASTIK TERPADU:
 - Probabilitas Keberhasilan Baseline P(NPV > 0)    : 4,8% (Kerugian 95,2%)
 - Probabilitas Keberhasilan Mitigasi P(NPV > 0)    : 73,8% (Peningkatan +69,0%)
 - Value at Risk (VaR 95% Ekuitas)                 : -USD 71,0 Juta

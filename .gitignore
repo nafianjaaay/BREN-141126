@@ -7,6 +7,9 @@ __pycache__/
 tmp_*
 test_*.pdf
 *.tmp
+~$*.pptx
+~$*.docx
+.pytest_cache/
 
 # Playwright & browser artifacts
 .playwright/
@@ -28,3 +31,20 @@ Cover/
 data/
 indicators_source/
 scripts/
+TEMPLATE PPT/
+assets_canva/
+
+# Root temporary generation scripts and fragment files
+Slide_*
+build_slide*.py
+render_slide*.py
+merge_master_deck.py
+generate_canva_assets.py
+formula_test.png
+makalah_extracted_*.png
+makalah_page4.png
+test_eq.py
+verify_facts.py
+final_deep_audit.py
+/BREN_Hamiding_Executive_Deck_10_Slides_Complete.pptx
+

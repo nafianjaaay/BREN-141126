@@ -1,0 +1,71 @@
+# ==============================================================================
+# BREN — PLTP Hamiding 60 MW s.d. 130 MW Masterplan Quantitative Configuration
+# ==============================================================================
+company_name: "PT Barito Renewables Energy Tbk"
+project_title: "Evaluasi Investasi PLTP WKP Hamiding 60 MW (Ekspansi 130 MW)"
+ticker: "BREN.JK"
+
+# 1. Project Finance & DCF Parameters (Engine 01)
+project:
+  capacity_mw: 60.0
+  capacity_factor: 0.9220
+  annual_degradation: 0.005
+  operational_years: 30
+  construction_years: 4
+  capex_total_usd_m: 720.0
+  capex_maintenance_annual_usd_m: 1.80
+  tariff_usd_per_mwh: 97.0
+  carbon_price_usd_per_ton: 8.0
+  grid_emission_factor: 0.75
+  annual_carbon_credits_tons: 840000.0
+  carbon_net_sharing_ratio: 0.2243275
+  debt_ratio: 0.60
+  cost_of_debt: 0.0450
+  risk_free_rate: 0.0425
+  market_risk_premium: 0.0580
+  unlevered_beta: 0.465
+  debt_tenor_years: 18
+  statutory_tax_rate: 0.22
+  tax_holiday_years: 20
+  tax_holiday_transition_years: 2
+
+# 2. Stochastic Monte Carlo Risk Settings (Engine 02)
+monte_carlo:
+  n_simulations: 2048
+  random_seed: 42
+  copula_df: 4
+  enthalpy_median_kj_kg: 2250.0
+  fx_mean_idr: 16205.0
+  om_mean_rate: 0.032
+
+# 3. Real Options Expansion & Abandonment Settings (Engine 03)
+real_options:
+  asset_value_s0: 450.0
+  strike_price_k: 380.0
+  decision_horizon_years: 5.0
+  risk_free_rate: 0.0625
+  volatility: 0.250
+  exploration_capex_spent: 90.0
+  subsequent_capex_protected: 630.0
+  geological_failure_prob: 0.18
+
+# 4. Market Microstructure & Ownership Structure (Engine 04)
+market:
+  ticker: "BREN.JK"
+  total_shares_outstanding: 133786220000
+  current_share_price_idr: 8250.0
+  usd_idr_exchange_rate: 16205.0
+  shareholders:
+    "PT Barito Pacific Tbk (Controlling Parent)": 0.64666
+    "Green Era Energy Pte. Ltd.": 0.23603
+    "Prajogo Pangestu & Affiliated Entities": 0.08721
+
+# 5. Gordon Growth Model & Dividend Distribution (Engine 05)
+dividend:
+  cost_of_equity: 0.1075
+  discount_rate_gestation: 0.1100
+  dividend_growth_rate: 0.0525
+  target_payout_ratio: 0.40
+  min_project_dscr_covenant: 1.30
+  min_consolidated_dscr_covenant: 1.35
+  dsra_precondition_months: 6
